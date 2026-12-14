@@ -1,0 +1,11 @@
+# Build-time Python dependencies. scikit-learn must match the version bundled in
+# Shinylive's Pyodide (1.8.0 for shinylive 0.9 / assets 0.11), or the HGB pickle
+# will not load in the browser.
+shiny
+shinylive==0.9.0
+scikit-learn==1.8.0
+numpy>=2.4,<2.5
+pandas
+pyreadr
+joblib
+matplotlib

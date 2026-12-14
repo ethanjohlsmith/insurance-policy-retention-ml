@@ -1,0 +1,22 @@
+{
+  "classes": [
+    "ACT",
+    "SUR",
+    "CAN_LAP"
+  ],
+  "features": [
+    "INCOME",
+    "PREMIUM",
+    "PS_LAPSE1",
+    "TERM",
+    "SECTOR",
+    "PAYMENT_MODE",
+    "PAYER_GENDER",
+    "PRODUCT_GROUP",
+    "PAYER_AGE_GROUP",
+    "PAYER_MARITAL_STATUS",
+    "COMPANY_NAME",
+    "PAYPOINT_NAME"
+  ],
+  "sklearn": "1.8.0"
+}

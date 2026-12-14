@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - app.qmd
+  resources:
+    - .nojekyll
+
+website:
+  title: "Policy Retention Modelling"
+  page-navigation: false
+  navbar:
+    left:
+      - text: "Report"
+        href: index.qmd
+      - text: "Interactive app"
+        href: app.qmd
+  page-footer:
+    left: "TRG880 Capstone · University of Pretoria · 2025"
+    right: "Built with Quarto, R and Shinylive"
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: true
+    toc-depth: 2
+    toc-title: "On this page"
+    smooth-scroll: true
+    code-fold: true
+    code-summary: "Show code"
+    fig-responsive: true
+    lang: en-GB
+
+execute:
+  echo: false
+  warning: false
+  message: false

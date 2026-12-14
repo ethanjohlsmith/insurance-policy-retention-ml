@@ -1,0 +1,14 @@
+---
+title: "Interactive scoring app"
+subtitle: "Score a policy with all three models, or explore the portfolio, in your browser"
+page-layout: full
+toc: false
+---
+
+Change any input on the left and all three models re-score the policy. The models use the same 12 predictors and were trained on the same SMOTE-NC-balanced training set. The penalised MLR and FDA-MARS are reproduced from their exported coefficients, and the histogram gradient boosting model is the fitted scikit-learn model. The app is [Shiny for Python](https://shiny.posit.co/py/) running on WebAssembly through [Shinylive](https://shiny.posit.co/py/docs/shinylive.html). There is no server: the first load downloads Python and scikit-learn (about 45 MB, cached after the first visit) and can take 20–60 seconds.
+
+::: {.column-screen-inset}
+<iframe class="app-frame" src="app/" title="Policy retention scoring app" loading="lazy"></iframe>
+:::
+
+[Open the app full-screen ↗](app/){target="_blank"} · [Back to the report](index.qmd)

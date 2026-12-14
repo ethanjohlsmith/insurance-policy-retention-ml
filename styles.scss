@@ -1,0 +1,56 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-family: "Source Serif 4", Georgia, serif;
+$body-bg: #fafaf8;
+$body-color: #191919;
+$link-color: #1b64be;
+$navbar-bg: #fafaf8;
+$navbar-fg: #191919;
+$footer-bg: #fafaf8;
+$border-color: #e6e6e6;
+$headings-font-weight: 600;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap");
+
+.navbar { border-bottom: 1px solid #e6e6e6; }
+.navbar-brand { font-family: $headings-font-family; font-weight: 600; }
+
+h1.title { font-size: 2.4rem; letter-spacing: -0.01em; }
+h2 { margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid #e6e6e6; }
+h3 { margin-top: 1.8rem; font-size: 1.2rem; }
+.subtitle { color: #666; font-family: $font-family-sans-serif; font-size: 1.1rem; }
+
+.lede { font-size: 1.15rem; line-height: 1.6; color: #333; }
+
+/* Headline numbers */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem; margin: 1.6rem 0 2rem; }
+.stat { border-top: 2px solid #191919; padding-top: .6rem; }
+.stat .num { font-family: $headings-font-family; font-size: 2rem; font-weight: 600; line-height: 1.1;
+             font-variant-numeric: tabular-nums; }
+.stat .lbl { color: #666; font-size: .85rem; line-height: 1.35; margin-top: .25rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 1rem; }
+.tag { border: 1px solid #d6d6d6; border-radius: 999px; padding: .1rem .65rem;
+       font-size: .8rem; color: #444; background: #fff; }
+
+.swatch { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px;
+          margin-right: .3rem; vertical-align: -1px; }
+
+table { font-variant-numeric: tabular-nums; font-size: .9rem; }
+.table > :not(caption) > * > * { padding: .35rem .6rem; }
+.table thead th { border-bottom: 1.5px solid #191919 !important; font-weight: 600; }
+td.best { font-weight: 700; }
+
+.callout { border-radius: 8px; }
+.plotly .modebar { display: none !important; }
+
+/* App page */
+.app-frame { width: 100%; height: 1000px; border: 1px solid #e6e6e6; border-radius: 10px; background: #fff; }
+.page-columns .column-screen-inset .app-frame { height: 88vh; min-height: 820px; }
+
+.html-legend { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .85rem; color: #444; margin: 1rem 0 -.4rem; }
+.html-legend p { margin: 0; display: flex; gap: 1.1rem; flex-wrap: wrap; }
+.tag { white-space: nowrap; }

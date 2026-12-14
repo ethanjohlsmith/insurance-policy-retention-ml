@@ -1,0 +1,7 @@
+"STATUS","n","set"
+"ACT",57180,"Test (30%)"
+"SUR",3692,"Test (30%)"
+"CAN_LAP",26098,"Test (30%)"
+"ACT",133422,"Train (70%, SMOTE-NC)"
+"SUR",133422,"Train (70%, SMOTE-NC)"
+"CAN_LAP",133422,"Train (70%, SMOTE-NC)"
