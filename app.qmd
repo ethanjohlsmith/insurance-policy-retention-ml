@@ -7,8 +7,50 @@ toc: false
 
 Change any input on the left and all three models re-score the policy. The models use the same 12 predictors and were trained on the same SMOTE-NC-balanced training set. The penalised MLR and FDA-MARS are reproduced from their exported coefficients, and the histogram gradient boosting model is the fitted scikit-learn model. The app is [Shiny for Python](https://shiny.posit.co/py/) running on WebAssembly through [Shinylive](https://shiny.posit.co/py/docs/shinylive.html). There is no server: the first load downloads Python and scikit-learn (about 45 MB, cached after the first visit) and can take 20–60 seconds.
 
+Start with a profile button, then change one input at a time and watch the *Why?* and *What if* panels. *Copy link to this policy* saves the current inputs in this page's address so you can share them.
+
 ::: {.column-screen-inset}
-<iframe class="app-frame" src="app/" title="Policy retention scoring app" loading="lazy"></iframe>
+<div class="app-wrap">
+<div class="app-loading" id="app-loading" role="status" aria-live="polite">
+<div class="spinner"></div>
+<p><strong>Loading Python in your browser…</strong></p>
+<p id="app-loading-step">Downloading Python, pandas and scikit-learn (about 45 MB, cached after the first visit). This takes 20–60 seconds.</p>
+</div>
+<iframe class="app-frame" id="app-frame" title="Policy retention scoring app"></iframe>
+</div>
 :::
+
+```{=html}
+<script>
+(function () {
+  var frame = document.getElementById('app-frame');
+  var overlay = document.getElementById('app-loading');
+  var step = document.getElementById('app-loading-step');
+  // Pass this page's query string (shared links) through to the app.
+  frame.src = 'app/' + window.location.search;
+  function find(doc, sel, depth) {
+    if (!doc || depth > 3) return null;
+    var hit = doc.querySelector(sel);
+    if (hit) return hit;
+    var frames = doc.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      try { hit = find(frames[i].contentDocument, sel, depth + 1); } catch (e) {}
+      if (hit) return hit;
+    }
+    return null;
+  }
+  var t0 = Date.now();
+  var timer = setInterval(function () {
+    var doc = null; try { doc = frame.contentDocument; } catch (e) {}
+    var s = (Date.now() - t0) / 1000;
+    if (find(doc, '#summary .headline', 0) || s > 120) {
+      overlay.classList.add('done'); clearInterval(timer); return;
+    }
+    if (find(doc, '.navbar', 0)) step.textContent = 'Loading the three models…';
+    else if (s > 45) step.textContent = 'Still downloading. A slow connection can take a minute or two.';
+  }, 500);
+})();
+</script>
+```
 
 [Open the app full-screen ↗](app/){target="_blank"} · [Back to the report](index.qmd)

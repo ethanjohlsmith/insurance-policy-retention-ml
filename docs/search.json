@@ -4,7 +4,7 @@
     "href": "app.html",
     "title": "Interactive scoring app",
     "section": "",
-    "text": "Change any input on the left and all three models re-score the policy. The models use the same 12 predictors and were trained on the same SMOTE-NC-balanced training set. The penalised MLR and FDA-MARS are reproduced from their exported coefficients, and the histogram gradient boosting model is the fitted scikit-learn model. The app is Shiny for Python running on WebAssembly through Shinylive. There is no server: the first load downloads Python and scikit-learn (about 45 MB, cached after the first visit) and can take 20–60 seconds.\n\n\n\n\nOpen the app full-screen ↗ · Back to the report"
+    "text": "Change any input on the left and all three models re-score the policy. The models use the same 12 predictors and were trained on the same SMOTE-NC-balanced training set. The penalised MLR and FDA-MARS are reproduced from their exported coefficients, and the histogram gradient boosting model is the fitted scikit-learn model. The app is Shiny for Python running on WebAssembly through Shinylive. There is no server: the first load downloads Python and scikit-learn (about 45 MB, cached after the first visit) and can take 20–60 seconds.\nStart with a profile button, then change one input at a time and watch the Why? and What if panels. Copy link to this policy saves the current inputs in this page’s address so you can share them.\n\n\n\n\n\n\n\nLoading Python in your browser…\n\n\nDownloading Python, pandas and scikit-learn (about 45 MB, cached after the first visit). This takes 20–60 seconds.\n\n\n\n\n\n\n\nOpen the app full-screen ↗ · Back to the report"
   },
   {
     "objectID": "index.html",

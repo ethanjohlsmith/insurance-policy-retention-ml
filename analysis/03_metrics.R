@@ -65,3 +65,36 @@ write.csv(roc_df, "outputs/roc_curves.csv", row.names = FALSE)
 
 print(bind_rows(overall), digits = 4)
 print(bind_rows(per_class), digits = 4)
+
+# -----------------------------------------------------------------------------
+# Constants for the app: real class mix (prior correction), a typical-policy
+# baseline (for explanations), what-if ranges, preset profiles, test scores.
+# The test set keeps the portfolio's real class mix (stratified split).
+# -----------------------------------------------------------------------------
+library(jsonlite)
+test <- readRDS("../test_30perc.rds")
+NUMERIC <- c("INCOME", "PREMIUM", "PS_LAPSE1", "TERM")
+FACTORS <- c("SECTOR", "PAYMENT_MODE", "PAYER_GENDER", "PRODUCT_GROUP", "PAYER_AGE_GROUP",
+             "PAYER_MARITAL_STATUS", "COMPANY_NAME", "PAYPOINT_NAME")
+mode_of <- function(x) names(sort(table(x), decreasing = TRUE))[1]
+typical <- function(d) c(lapply(setNames(NUMERIC, NUMERIC), function(v) unname(round(median(d[[v]]), 1))),
+                         lapply(setNames(FACTORS, FACTORS), function(v) mode_of(d[[v]])))
+preset_of <- function(...) {
+  f <- list(...); d <- test
+  for (k in names(f)) d <- d[d[[k]] == f[[k]], ]
+  out <- typical(d); out[names(f)] <- f; out$n <- nrow(d); out
+}
+ov <- bind_rows(overall)
+write_json(list(
+  priors   = as.list(prop.table(table(test$STATUS))[CLASSES]),
+  baseline = typical(test),
+  ranges   = lapply(setNames(NUMERIC, NUMERIC), function(v) unname(quantile(test[[v]], c(.02, .98)))),
+  presets  = list(
+    typical_funeral = preset_of(PRODUCT_GROUP = "FUNERAL", PAYMENT_MODE = "RSO", PAYPOINT_NAME = "PAYPOINT224"),  # most common real combination
+    young_risk_debit = preset_of(PRODUCT_GROUP = "RISK", PAYMENT_MODE = "ADD", PAYER_AGE_GROUP = "18-25"),
+    older_invest_rso = preset_of(PRODUCT_GROUP = "INVEST", PAYMENT_MODE = "RSO", PAYER_AGE_GROUP = "46-55"),
+    risk_rso_mid = preset_of(PRODUCT_GROUP = "RISK", PAYMENT_MODE = "RSO", PAYER_AGE_GROUP = "36-45")),
+  metrics  = setNames(lapply(seq_len(nrow(ov)), function(i) list(macro_f1 = ov$`Macro F1`[i], accuracy = ov$Accuracy[i])),
+                      c("mlr", "fda", "hgb"))
+), "app/app_constants.json", auto_unbox = TRUE, digits = 6, pretty = TRUE)
+cat("wrote app/app_constants.json\n")

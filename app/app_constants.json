@@ -1,0 +1,103 @@
+{
+  "priors": {
+    "ACT": 0.657468,
+    "SUR": 0.042451,
+    "CAN_LAP": 0.30008
+  },
+  "baseline": {
+    "INCOME": 3477,
+    "PREMIUM": 161,
+    "PS_LAPSE1": 78.6,
+    "TERM": 34,
+    "SECTOR": "PROFESSIONAL/ENGINEERING/TECHNICAL",
+    "PAYMENT_MODE": "RSO",
+    "PAYER_GENDER": "MALE",
+    "PRODUCT_GROUP": "FUNERAL",
+    "PAYER_AGE_GROUP": "26-35",
+    "PAYER_MARITAL_STATUS": "S",
+    "COMPANY_NAME": "Otherwise",
+    "PAYPOINT_NAME": "Otherwise"
+  },
+  "ranges": {
+    "INCOME": [850, 15000],
+    "PREMIUM": [85.05, 405],
+    "PS_LAPSE1": [73.913043, 93.838863],
+    "TERM": [5, 99]
+  },
+  "presets": {
+    "typical_funeral": {
+      "INCOME": 5095,
+      "PREMIUM": 185,
+      "PS_LAPSE1": 78.6,
+      "TERM": 99,
+      "SECTOR": "PROFESSIONAL/ENGINEERING/TECHNICAL",
+      "PAYMENT_MODE": "RSO",
+      "PAYER_GENDER": "MALE",
+      "PRODUCT_GROUP": "FUNERAL",
+      "PAYER_AGE_GROUP": "26-35",
+      "PAYER_MARITAL_STATUS": "S",
+      "COMPANY_NAME": "Otherwise",
+      "PAYPOINT_NAME": "PAYPOINT224",
+      "n": 11487
+    },
+    "young_risk_debit": {
+      "INCOME": 2288,
+      "PREMIUM": 155,
+      "PS_LAPSE1": 78.6,
+      "TERM": 20,
+      "SECTOR": "PROFESSIONAL/ENGINEERING/TECHNICAL",
+      "PAYMENT_MODE": "ADD",
+      "PAYER_GENDER": "MALE",
+      "PRODUCT_GROUP": "RISK",
+      "PAYER_AGE_GROUP": "18-25",
+      "PAYER_MARITAL_STATUS": "S",
+      "COMPANY_NAME": "COMP19",
+      "PAYPOINT_NAME": "PAYPOINT202",
+      "n": 1657
+    },
+    "older_invest_rso": {
+      "INCOME": 6233,
+      "PREMIUM": 150,
+      "PS_LAPSE1": 78.6,
+      "TERM": 17,
+      "SECTOR": "PROFESSIONAL/ENGINEERING/TECHNICAL",
+      "PAYMENT_MODE": "RSO",
+      "PAYER_GENDER": "FEMALE",
+      "PRODUCT_GROUP": "INVEST",
+      "PAYER_AGE_GROUP": "46-55",
+      "PAYER_MARITAL_STATUS": "M",
+      "COMPANY_NAME": "Otherwise",
+      "PAYPOINT_NAME": "PAYPOINT224",
+      "n": 164
+    },
+    "risk_rso_mid": {
+      "INCOME": 5752.5,
+      "PREMIUM": 170.9,
+      "PS_LAPSE1": 78.6,
+      "TERM": 20,
+      "SECTOR": "PROFESSIONAL/ENGINEERING/TECHNICAL",
+      "PAYMENT_MODE": "RSO",
+      "PAYER_GENDER": "FEMALE",
+      "PRODUCT_GROUP": "RISK",
+      "PAYER_AGE_GROUP": "36-45",
+      "PAYER_MARITAL_STATUS": "S",
+      "COMPANY_NAME": "Otherwise",
+      "PAYPOINT_NAME": "PAYPOINT224",
+      "n": 3352
+    }
+  },
+  "metrics": {
+    "mlr": {
+      "macro_f1": 0.444377,
+      "accuracy": 0.504496
+    },
+    "fda": {
+      "macro_f1": 0.4466,
+      "accuracy": 0.507117
+    },
+    "hgb": {
+      "macro_f1": 0.526618,
+      "accuracy": 0.652236
+    }
+  }
+}

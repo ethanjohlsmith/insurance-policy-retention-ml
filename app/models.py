@@ -103,6 +103,20 @@ class PenalisedMultinomial:
         order = [j["classes"].index(c) for c in CLASSES]
         self.intercept, self.beta = self.intercept[order], self.beta[:, order]
 
+    def contributions(self, row, baseline, target):
+        """Each input's effect on log-odds(target vs ACT), relative to a baseline policy.
+
+        Exact for this linear model: the per-input terms sum to the difference in
+        log-odds between the policy and the baseline.
+        """
+        x = design_matrix(row, self.columns)[0]
+        b = design_matrix(baseline, self.columns)[0]
+        d = self.beta[:, CLASSES.index(target)] - self.beta[:, CLASSES.index("ACT")]
+        out = {}
+        for j, (var, _level) in enumerate(_column_map(self.columns)):
+            out[var] = out.get(var, 0.0) + (x[j] - b[j]) * d[j]
+        return out
+
     def predict_proba(self, df):
         eta = design_matrix(df, self.columns) @ self.beta + self.intercept
         eta -= eta.max(axis=1, keepdims=True)
