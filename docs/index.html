@@ -135,8 +135,30 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Which policies will stay active, lapse or be surrendered? This app scores a policy with the three classifiers from my capstone project, which are compared in the <a href="./report.html">full report</a>. Change any input on the left and all three models re-score the policy. The models use the same 12 predictors and were trained on the same SMOTE-NC-balanced training set. The penalised MLR and FDA-MARS are reproduced from their exported coefficients, and the histogram gradient boosting model is the fitted scikit-learn model. The app is <a href="https://shiny.posit.co/py/">Shiny for Python</a> running on WebAssembly through <a href="https://shiny.posit.co/py/docs/shinylive.html">Shinylive</a>. There is no server: the first load downloads Python and scikit-learn (about 45 MB, cached after the first visit) and can take 20–60 seconds.</p>
-<p>Start with a profile button, then change one input at a time and watch the <em>Why?</em> and <em>What if</em> panels. <em>Copy link to this policy</em> saves the current inputs in this page’s address so you can share them.</p>
+<p>Will an insurance policy stay active, lapse, or be cashed in early? Describe a policy and three machine-learning models estimate the chances of each, explain what drives the risk, and suggest a next step.</p>
+<p><strong>How to use it</strong></p>
+<ol type="1">
+<li>Click a sample profile, or fill in the policy details on the left.</li>
+<li>Read the headline and the suggested action.</li>
+<li>Change one detail at a time and watch the <em>Why?</em> and <em>What if?</em> panels respond.</li>
+</ol>
+<p>The app runs entirely in your browser, so the first visit takes about 20–60 seconds to load. Later visits are faster. Use <em>Copy link to this policy</em> to share what you’re looking at.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How it works
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The three models are a penalised multinomial logistic regression, FDA-MARS (flexible discriminant analysis with MARS) and histogram gradient boosting. All three use the same 12 predictors and were trained and tested on the same data split. The <a href="./report.html">full report</a> compares them. The app is <a href="https://shiny.posit.co/py/">Shiny for Python</a> compiled to WebAssembly with <a href="https://shiny.posit.co/py/docs/shinylive.html">Shinylive</a>. There is no server: the first load downloads Python and scikit-learn (about 45 MB, then cached), and no policy data leaves your browser.</p>
+</div>
+</div>
+</div>
 <div class="column-screen-inset">
 <div class="app-wrap">
 <div id="app-loading" class="app-loading" role="status" aria-live="polite">
@@ -144,10 +166,10 @@ ul.task-list li input[type="checkbox"] {
 
 </div>
 <p>
-<strong>Loading Python in your browser…</strong>
+<strong>Loading the app…</strong>
 </p>
 <p id="app-loading-step">
-Downloading Python, pandas and scikit-learn (about 45 MB, cached after the first visit). This takes 20–60 seconds.
+This takes 20–60 seconds the first time, and is faster after that.
 </p>
 </div>
 <iframe class="app-frame" id="app-frame" title="Policy retention scoring app">

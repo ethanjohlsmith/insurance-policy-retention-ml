@@ -5,16 +5,28 @@ page-layout: full
 toc: false
 ---
 
-Which policies will stay active, lapse or be surrendered? This app scores a policy with the three classifiers from my capstone project, which are compared in the [full report](report.qmd). Change any input on the left and all three models re-score the policy. The models use the same 12 predictors and were trained on the same SMOTE-NC-balanced training set. The penalised MLR and FDA-MARS are reproduced from their exported coefficients, and the histogram gradient boosting model is the fitted scikit-learn model. The app is [Shiny for Python](https://shiny.posit.co/py/) running on WebAssembly through [Shinylive](https://shiny.posit.co/py/docs/shinylive.html). There is no server: the first load downloads Python and scikit-learn (about 45 MB, cached after the first visit) and can take 20–60 seconds.
+Will an insurance policy stay active, lapse, or be cashed in early? Describe a policy and three machine-learning models estimate the chances of each, explain what drives the risk, and suggest a next step.
 
-Start with a profile button, then change one input at a time and watch the *Why?* and *What if* panels. *Copy link to this policy* saves the current inputs in this page's address so you can share them.
+**How to use it**
+
+1. Click a sample profile, or fill in the policy details on the left.
+2. Read the headline and the suggested action.
+3. Change one detail at a time and watch the *Why?* and *What if?* panels respond.
+
+The app runs entirely in your browser, so the first visit takes about 20–60 seconds to load. Later visits are faster. Use *Copy link to this policy* to share what you're looking at.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## How it works
+
+The three models are a penalised multinomial logistic regression, FDA-MARS (flexible discriminant analysis with MARS) and histogram gradient boosting. All three use the same 12 predictors and were trained and tested on the same data split. The [full report](report.qmd) compares them. The app is [Shiny for Python](https://shiny.posit.co/py/) compiled to WebAssembly with [Shinylive](https://shiny.posit.co/py/docs/shinylive.html). There is no server: the first load downloads Python and scikit-learn (about 45 MB, then cached), and no policy data leaves your browser.
+:::
 
 ::: {.column-screen-inset}
 <div class="app-wrap">
 <div class="app-loading" id="app-loading" role="status" aria-live="polite">
 <div class="spinner"></div>
-<p><strong>Loading Python in your browser…</strong></p>
-<p id="app-loading-step">Downloading Python, pandas and scikit-learn (about 45 MB, cached after the first visit). This takes 20–60 seconds.</p>
+<p><strong>Loading the app…</strong></p>
+<p id="app-loading-step">This takes 20–60 seconds the first time, and is faster after that.</p>
 </div>
 <iframe class="app-frame" id="app-frame" title="Policy retention scoring app"></iframe>
 </div>
