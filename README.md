@@ -1,52 +1,59 @@
-# Policy retention modelling: CV project site
+# Predicting insurance policy lapse and surrender
 
-An abridged, web version of the TRG880 capstone report (University of Pretoria, 2025),
-built with Quarto. It includes an in-browser Shiny app made with Shinylive, so it can be
-hosted on GitHub Pages without a server.
+**[▶ Try the live app](https://ethanjohlsmith.github.io/insurance-policy-retention-ml/)** · **[Read the report](https://ethanjohlsmith.github.io/insurance-policy-retention-ml/report.html)**
 
-## What is where
+A machine-learning project for a South African insurer. Given a policy's details, which policies will stay **active**, be **cancelled or lapse**, or be **surrendered** (cashed in early)? Knowing this early lets retention teams step in before the policy is lost.
 
-| Path | Purpose |
+Built as a capstone project for TRG880 (University of Pretoria, 2025).
+
+## At a glance
+
+| | |
 |---|---|
-| `index.qmd` | Home page: embeds the app |
-| `report.qmd` | The abridged report (reads only `outputs/`) |
-| `app/` | Shiny for Python app + exported models (`mlr.json`, `fdamars.json`, `hgb_model.joblib`) |
-| `analysis/01_prepare.R` | Scores the **saved** FDA-MARS model (no refit), exports it, refits the penalised MLR, builds EDA aggregates |
-| `analysis/02_hgb.py` | Refits the HGB classifier |
-| `analysis/03_metrics.R` | Test metrics, confusion matrices and ROC curves for all three models |
-| `outputs/` | Saved intermediate results the page is built from |
-| `docs/` | The built site (what GitHub Pages serves) |
+| **Data** | 326,696 raw policy records, cleaned to 289,907 |
+| **Problem** | Three-class classification with heavy imbalance (66% active / 30% lapsed / 4% surrendered) |
+| **Models** | Penalised multinomial logistic regression (LASSO) · FDA-MARS · histogram gradient boosting |
+| **Best result** | Gradient boosting: 65% accuracy, 0.53 macro-F1 on a held-out test set of 86,970 policies |
+| **Tools** | R (glmnet, mda/earth, tidyverse, yardstick, plotly) · Python (scikit-learn, pandas) · Shiny for Python · Shinylive · Quarto · GitHub Pages |
 
-The analysis scripts read the saved project files from the parent folder
-(`train_70perc_SMOTED.rds`, `test_30perc.rds`, `final_FDA_MARS_model.rds`,
-`cleaned_selected_data_Ethan.rds`, `clean_selected_collapsed_grouped_Ethan.rds`, `data/data.csv`).
+## What I built
 
-**Shared split.** All three models are trained on `train_70perc_SMOTED.rds` (the
-70% training set balanced with SMOTE-NC) and evaluated on `test_30perc.rds`, the
-same split the saved FDA-MARS model used. They all take the same 12 predictors.
+- **A full modelling pipeline.** Cleaning and feature engineering on raw policy data, exploratory analysis, SMOTE-NC rebalancing, and three classifiers compared fairly on one shared train/test split.
+- **An interactive scoring app that runs in the browser.** Enter a policy's details and get:
+  - each model's probability of each outcome, adjusted to the real-world class mix
+  - a plain-English verdict and a suggested retention action
+  - the inputs driving the risk, and what-if curves showing how the risk changes with premium, income or term
 
-## Build
+  There's no server: the models run in your browser with Python compiled to WebAssembly.
+- **A readable report.** A short, interactive version of the 44-page capstone report, with hover charts throughout.
 
-Requires R (dplyr, tidyr, plotly, knitr, jsonlite, yardstick, glmnet, mda, earth),
-Quarto, and Python 3.14 (for the venv).
+## Key findings
+
+- **Gradient boosting was the most accurate overall** (65% accuracy), but it misses most surrenders.
+- **The linear and FDA-MARS models are good surrender detectors.** They flag 87–89% of surrenders, at the cost of many false alarms.
+- **Product type, policy term and collection point matter most.** Debit-order payment and younger payers go with higher lapse risk. Risk-cover products lean towards surrender. Older payers and those with higher incomes are more likely to stay.
+- **Active and lapsed policies are hard to tell apart** with the available data. Behavioural data, such as missed payments, would likely help more than a more complex model.
+
+## Skills demonstrated
+
+Statistical modelling and machine learning · handling class imbalance · model evaluation (macro-F1, balanced accuracy, multi-class AUC) · model interpretation · porting R models to Python · data visualisation · interactive app development · reproducible reporting · web deployment
+
+## Privacy
+
+No individual policy data is published. The site and app use only aggregated counts and fitted model parameters.
+
+---
+
+<details>
+<summary>Running it yourself</summary>
+
+Needs R, Quarto and Python 3.14. The analysis scripts read the original project data, which isn't included in this repository.
 
 ```bash
-./build.sh            # metrics + render + export the app into docs/
-./build.sh --models   # also refit the MLR and HGB first (takes several minutes)
-.venv/bin/python -m http.server -d docs 8000   # preview at http://localhost:8000
+./build.sh            # compute metrics, render the site, export the app into docs/
+./build.sh --models   # also refit the models first (takes several minutes)
 ```
 
-`scikit-learn` is pinned to 1.8.0 because that is the version in Shinylive's
-Pyodide. If you upgrade `shinylive`, check the Pyodide scikit-learn version and
-rerun `./build.sh --models` so the HGB pickle still loads in the browser.
+`analysis/` holds the modelling scripts, `app/` the Shiny app and exported models, `report.qmd` the report, and `docs/` the built site served by GitHub Pages.
 
-## Publish on GitHub Pages
-
-1. Put this folder in a GitHub repository (for example `policy-retention`), with
-   `docs/` committed.
-2. On GitHub, open **Settings → Pages → Build and deployment**, choose **Deploy from a branch**,
-   select branch `main` and folder `/docs`, then save.
-3. The site appears at `https://<username>.github.io/<repo>/`.
-
-Data note: no row-level policy data is published. The site and app ship only
-aggregated counts and fitted model parameters.
+</details>
