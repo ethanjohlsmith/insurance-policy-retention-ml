@@ -3,7 +3,7 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - app.qmd
+    - report.qmd
   resources:
     - .nojekyll
 
@@ -12,10 +12,10 @@ website:
   page-navigation: false
   navbar:
     left:
-      - text: "Report"
-        href: index.qmd
       - text: "Interactive app"
-        href: app.qmd
+        href: index.qmd
+      - text: "Report"
+        href: report.qmd
   page-footer:
     left: "TRG880 Capstone · University of Pretoria · 2025"
     right: "Built with Quarto, R and Shinylive"

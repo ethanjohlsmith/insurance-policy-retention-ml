@@ -8,8 +8,8 @@ hosted on GitHub Pages without a server.
 
 | Path | Purpose |
 |---|---|
-| `index.qmd` | The abridged report (reads only `outputs/`) |
-| `app.qmd` | Page that embeds the app |
+| `index.qmd` | Home page: embeds the app |
+| `report.qmd` | The abridged report (reads only `outputs/`) |
 | `app/` | Shiny for Python app + exported models (`mlr.json`, `fdamars.json`, `hgb_model.joblib`) |
 | `analysis/01_prepare.R` | Scores the **saved** FDA-MARS model (no refit), exports it, refits the penalised MLR, builds EDA aggregates |
 | `analysis/02_hgb.py` | Refits the HGB classifier |
