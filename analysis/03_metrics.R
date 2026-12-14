@@ -98,3 +98,11 @@ write_json(list(
                       c("mlr", "fda", "hgb"))
 ), "app/app_constants.json", auto_unbox = TRUE, digits = 6, pretty = TRUE)
 cat("wrote app/app_constants.json\n")
+
+# FDA-MARS class centroids in the discriminant space (from the saved model, via
+# app/fdamars.json). With equal priors the model predicts the nearest centroid,
+# so these define the decision regions drawn in the report.
+fj <- jsonlite::fromJSON("app/fdamars.json")
+write.csv(data.frame(STATUS = fj$classes, c1 = fj$means[, 1], c2 = fj$means[, 2], prior = fj$prior),
+          "outputs/fdamars_centroids.csv", row.names = FALSE)
+cat("wrote outputs/fdamars_centroids.csv\n")
